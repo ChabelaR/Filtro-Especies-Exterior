@@ -20,9 +20,7 @@ if archivo:
         st.write(f"Filas con moneda USD EXTERIOR: {len(df_filtrado):,}")
 
         df_final = df_filtrado[["CSVA", "Precio"]].copy()
-        df_final["Precio"] = pd.to_numeric(df_final["Precio"], errors="coerce")
-        df_final["Precio 2"] = df_final["Precio"] / 10000
-        df_final = df_final[["CSVA", "Precio 2"]].rename(columns={"Precio 2": "Precio"})
+        df_final["Precio"] = pd.to_numeric(df_final["Precio"], errors="coerce").round(2)
 
         st.subheader("Vista previa del resultado")
         st.dataframe(df_final.head(20))
